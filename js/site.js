@@ -135,7 +135,7 @@ if (root.classList.contains('vx-rules')) {
 
 /* ---------- projets : une barre discrète, un projet à la fois ----------
    Le trait orange glisse vers l'onglet choisi et le projet arrive du côté d'où l'on vient.
-   Un lien vers #vex-os, #meridian… (pied de page) ouvre le bon onglet. */
+   Un lien vers #astra-os, #meridian… (pied de page) ouvre le bon onglet. */
 {
   const bar = document.querySelector('.proj__bar'), ink = bar.querySelector('.proj__ink');
   const tabs = [...bar.querySelectorAll('[role="tab"]')];
@@ -168,7 +168,7 @@ if (root.classList.contains('vx-rules')) {
       select((k + tabs.length) % tabs.length, true);
     });
   });
-  const fromHash = () => { const i = tabs.findIndex(t => `#${t.id}` === location.hash); if (i >= 0) select(i); };
+  const fromHash = () => { const hash = location.hash === "#vex-os" ? "#astra-os" : location.hash; const i = tabs.findIndex(t => `#${t.id}` === hash); if (i >= 0) select(i); };
   addEventListener('hashchange', fromHash);
   fromHash(); place(false);
   addEventListener('resize', () => place(false));

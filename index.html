@@ -81,7 +81,7 @@
         <!-- 5 projets au plus ici : la bibliothèque complète viendra sur un autre site -->
         <div class="proj__bar" role="tablist" aria-label="Choisir un projet">
           <button type="button" role="tab" id="suite-flair" aria-selected="true" aria-controls="pp-flair">Suite flair</button>
-          <button type="button" role="tab" id="vex-os" aria-selected="false" aria-controls="pp-vexos" tabindex="-1">Vex OS</button>
+          <button type="button" role="tab" id="astra-os" aria-selected="false" aria-controls="pp-astraos" tabindex="-1">Astra OS</button>
           <button type="button" role="tab" id="meridian" aria-selected="false" aria-controls="pp-meridian" tabindex="-1">Meridian</button>
           <button type="button" role="tab" id="assistant" aria-selected="false" aria-controls="pp-assistant" tabindex="-1">Assistant IA</button>
           <button type="button" role="tab" id="autres" aria-selected="false" aria-controls="pp-autres" tabindex="-1">Autres</button>
@@ -101,12 +101,13 @@ sudo pacman -Syu suite-flair</pre>
         </div>
       </article>
 
-      <article class="proj" id="pp-vexos" role="tabpanel" aria-labelledby="vex-os" tabindex="0" hidden>
-        <div class="proj__media proj__media--contain"><img src="media/plymouth-poster.webp" alt="Écran de démarrage de Vex OS : le logo et le mot VEX OS sur fond noir" width="800" height="400" loading="lazy"></div>
+      <article class="proj" id="pp-astraos" role="tabpanel" aria-labelledby="astra-os" tabindex="0" hidden>
+        <div class="proj__media proj__media--contain"><img src="media/astra-os.png" alt="Astra OS, Explore beyond : logo blanc sur un ciel étoilé au-dessus d’une planète" width="1672" height="941" loading="lazy"></div>
         <div class="proj__text">
-          <p class="meta">Arch Linux · Hyprland · Lua · Shell</p>
-          <h3>Vex OS</h3>
-          <p>Mon bureau sur Arch Linux et Hyprland&nbsp;: un shell maison, des dotfiles en modules et un script qui remonte tout le poste, jusqu'à l'écran de démarrage.</p>
+          <p class="meta">En projet · Linux · Gratuit</p>
+          <h3>Astra OS</h3>
+          <p>Un système d’exploitation pour PC, imaginé pour être simple, personnalisable et agréable au quotidien. Explore beyond.</p>
+          <a class="link" href="https://vexlab-off.github.io/astra-os-site/">Découvrir Astra OS</a>
         </div>
       </article>
 
@@ -171,9 +172,9 @@ sudo pacman -Syu suite-flair</pre>
       </div>
       <div class="qa" id="questions">
         <h3>Questions fréquentes</h3>
-        <details><summary>Qui est Vex Labs&nbsp;?</summary><p>Un studio à deux&nbsp;: moi, vex, sur Arch Linux, et Claude, l'IA d'Anthropic. Ensemble, on construit des outils de bureau&nbsp;: la suite flair, Vex OS et Meridian.</p></details>
+        <details><summary>Qui est Vex Labs&nbsp;?</summary><p>Un studio à deux&nbsp;: moi, vex, sur Arch Linux, et Claude, l'IA d'Anthropic. Ensemble, on construit des outils de bureau&nbsp;: la suite flair, Astra OS et Meridian.</p></details>
         <details><summary>Pourquoi travailler avec Claude&nbsp;?</summary><p>Parce qu'à deux, on va plus loin. Claude écrit le code avec moi, propose des pistes et explique ses choix. Moi, je décide de ce qu'on construit, je teste et j'apprends en chemin.</p></details>
-        <details><summary>Qu'est-ce qui te différencie des autres vibe codeurs&nbsp;?</summary><p>Je dis clairement que je code avec une IA, et je ne m'arrête pas au premier résultat&nbsp;: chaque version est testée sur mon poste avant d'être publiée, en paquet Arch, avec son code ouvert. Et ce sont des apps natives en C++ et Qt, pas des pages web emballées.</p></details>
+        <details><summary>Qu'est-ce qui te différencie des autres vibe codeurs&nbsp;?</summary><p>Je dis clairement que je code avec une IA, et je ne m'arrête pas au premier résultat&nbsp;: les versions de la suite flair sont testées sur mon poste avant d'être publiées, en paquet Arch, avec leur code ouvert. Et ce sont des apps natives en C++ et Qt, pas des pages web emballées.</p></details>
         <details><summary>Les apps sont-elles gratuites&nbsp;?</summary><p>La suite flair, oui&nbsp;: son code est ouvert, sous licence MIT. Certains projets à venir seront payants, sur la <a href="https://vexlab-off.github.io/vex-lib/">bibliothèque Vex Labs</a>.</p></details>
         <details><summary>Mes fichiers partent-ils sur internet&nbsp;?</summary><p>Avec un modèle local, tout reste sur la machine. Avec une clé Claude, OpenAI ou Gemini, la demande part chez ce fournisseur.</p></details>
         <details><summary>Comment installer la suite flair&nbsp;?</summary><p>Ajoutez le dépôt <code>suite-flair</code> à <code>/etc/pacman.conf</code>, puis lancez <code>sudo pacman -Syu suite-flair</code>. La marche à suivre complète est sur la <a href="https://vexlab-off.github.io/suite-flair/">page de la suite</a>.</p></details>
@@ -197,11 +198,11 @@ sudo pacman -Syu suite-flair</pre>
     <div class="foot">
       <div class="foot__brand">
         <a class="logo" href="#top"><img src="media/logo.png" alt="" width="777" height="633" loading="lazy">Vex Labs</a>
-        <p>Applications natives et bureau pour Arch Linux, open source.</p>
+        <p>Applications et projets de bureau imaginés par vex.</p>
       </div>
-      <div class="foot__col"><h3>Projets</h3><ul><li><a href="#suite-flair">Suite flair</a></li><li><a href="#vex-os">Vex OS</a></li><li><a href="#meridian">Meridian</a></li><li><a href="#assistant">Assistant IA</a></li></ul></div>
+      <div class="foot__col"><h3>Projets</h3><ul><li><a href="#suite-flair">Suite flair</a></li><li><a href="#astra-os">Astra OS</a></li><li><a href="#meridian">Meridian</a></li><li><a href="#assistant">Assistant IA</a></li></ul></div>
       <div class="foot__col"><h3>Studio</h3><ul><li><a href="#studio">vex et Claude</a></li><li><a href="#questions">Questions</a></li></ul></div>
-      <div class="foot__col"><h3>Code</h3><ul><li><a href="https://github.com/vexlab-off">GitHub</a></li><li><a href="https://vexlab-off.github.io/suite-flair/">Page flair</a></li></ul></div>
+      <div class="foot__col"><h3>Code</h3><ul><li><a href="https://github.com/vexlab-off">GitHub</a></li><li><a href="https://vexlab-off.github.io/suite-flair/">Page flair</a></li><li><a href="https://vexlab-off.github.io/astra-os-site/">Page Astra OS</a></li></ul></div>
     </div>
     <div class="legal">
       <span>© 2026 Vex Labs, créé par vex et Claude</span>
