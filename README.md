@@ -1,12 +1,15 @@
-# vex-portfolio
+# Portfolio de vex
 
-Le portfolio de Vex Labs, le studio de vex et Claude : https://vexlab-off.github.io/vex-portfolio/
+[Ouvrir le portfolio](https://vexlab-off.github.io/vex-portfolio/)
 
-Site statique, sans dépendance ni étape de build :
+L’ordinateur 3D ouvre un bureau interactif. Les projets Astra OS, suite flair et Meridian restent accessibles depuis la page principale. L’horloge affiche l’heure locale du navigateur.
 
-- `index.html`, `confidentialite.html`, `cgu.html` : les trois pages ;
-- `css/site.css` : la feuille de style commune ;
-- `js/site.js` : le comportement de l'accueil (menu, horloge Meridian et sa construction, projets, duo, copie de l'adresse) ;
-- `fonts/`, `media/` : les polices hébergées avec le site et les images.
+## Développement
 
-Pour le voir en local : `python -m http.server` dans ce dossier, puis http://localhost:8000.
+Ouvrir `index.html` dans le navigateur ou lancer `python3 -m http.server 8000` dans ce dossier. Le site fonctionne sans compilation. GitHub Pages publie la racine de la branche `main`.
+
+- `style.css` et `site.js` gèrent la présentation et les interactions.
+- `assets/` contient les visuels, les polices et leurs licences. Le dessin reste aussi accessible à son ancienne adresse `media/logo.png`.
+- `cgu.html` et `confidentialite.html` contiennent les informations légales.
+
+Texture lunaire de la fiche Astra OS par NASA / GSFC / ASU.
