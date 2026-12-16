@@ -1,6 +1,6 @@
 # Portfolio de vex
 
-[Ouvrir le portfolio](https://vexlab-off.github.io/vex-portfolio/)
+[Ouvrir le portfolio](https://vexlab-off.github.io/vexdev/)
 
 L’ordinateur 3D ouvre un bureau interactif. Les projets Astra OS, suite flair et Meridian restent accessibles depuis la page principale. L’horloge affiche l’heure locale du navigateur.
 
