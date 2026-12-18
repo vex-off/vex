@@ -2,15 +2,6 @@
 const one = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 
-const theme = one('.theme');
-theme.onclick = () => {
-  const dark = document.documentElement.classList.toggle('dark');
-  theme.setAttribute('aria-pressed', dark);
-  theme.title = dark ? 'Mode clair' : 'Mode sombre';
-  theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
-  one('meta[name=theme-color]').content = dark ? '#12151c' : '#f8f8f5';
-};
-
 const desk = one('dialog');
 const desktop = one('.desktop');
 const home = one('.desktop-home');
