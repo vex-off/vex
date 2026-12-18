@@ -80,8 +80,8 @@ h2{font-size:clamp(2.65rem,4.2vw,4.5rem);letter-spacing:-.048em}
 .project>svg{transition:transform .25s;margin-right:2px}
 .project:hover>svg{transform:rotate(90deg)}
 button.project:hover strong{color:var(--blue)}
-.treize{background:radial-gradient(ellipse at 50% 70%,#1b4dcc,#071744 85%)}
-.treize img{position:absolute;height:90%;object-fit:contain}
+.ascension{position:absolute;height:100%;object-fit:cover;object-position:77% center}
+.treize-logo{position:absolute;top:10%;left:5%;width:43%}
 .soon{background:radial-gradient(var(--line) 1px,transparent 1.3px) center/16px 16px #191d26}
 .soon::before{content:"";width:3cqw;aspect-ratio:1;border-radius:50%;background:var(--secondary);box-shadow:-6cqw 0 var(--secondary),6cqw 0 var(--secondary)}
 .soon + .legend{color:var(--secondary)}
@@ -89,8 +89,8 @@ button.project:hover strong{color:var(--blue)}
 .orb{position:absolute;width:136%;max-width:none;top:42%;transform:rotate(24deg);filter:drop-shadow(0 -3px 14px #7faffe4d)}
 .astra-logo{position:absolute;top:15%;display:flex;align-items:center;justify-content:center;gap:.38em;font-size:7.8cqw;letter-spacing:-.06em;font-weight:530}
 .astra-logo img{width:1.23em}
-.project :is(.orb,.treize img){transition:scale .45s cubic-bezier(.15,.64,.27,1)}
-.project:is(:hover,:focus-visible) :is(.orb,.treize img){scale:1.05}
+.project :is(.orb,.ascension){transition:scale .45s cubic-bezier(.15,.64,.27,1)}
+.project:is(:hover,:focus-visible) :is(.orb,.ascension){scale:1.05}
 .about{display:grid;align-items:center;grid-template-columns:.94fr 1.25fr;gap:8%;padding-block:clamp(70px,8vw,152px)}
 .illustration{width:93%;filter:brightness(0) saturate(100%) invert(25%) sepia(98%) saturate(5600%) hue-rotate(228deg) brightness(101%)}
 .dark .illustration{filter:brightness(0) saturate(100%) invert(70%) sepia(43%) saturate(2000%) hue-rotate(189deg) brightness(104%)}
