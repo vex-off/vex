@@ -79,20 +79,18 @@ h2{font-size:clamp(2.65rem,4.2vw,4.5rem);letter-spacing:-.048em}
 .legend small{font-size:clamp(.88rem,1.125vw,1.1rem);letter-spacing:-.025em;color:var(--secondary);font-weight:450}
 .project>svg{transition:transform .25s;margin-right:2px}
 .project:hover>svg{transform:rotate(90deg)}
-.project:hover strong{color:var(--blue)}
+button.project:hover strong{color:var(--blue)}
+.treize{background:radial-gradient(ellipse at 50% 70%,#1b4dcc,#071744 85%)}
+.treize img{position:absolute;height:90%;object-fit:contain}
+.soon{background:radial-gradient(var(--line) 1px,transparent 1.3px) center/16px 16px #191d26}
+.soon::before{content:"";width:3cqw;aspect-ratio:1;border-radius:50%;background:var(--secondary);box-shadow:-6cqw 0 var(--secondary),6cqw 0 var(--secondary)}
+.soon + .legend{color:var(--secondary)}
 .astra{background:radial-gradient(ellipse at 30% 113%,#82abff,transparent 60%),linear-gradient(145deg,#02050c,#111d39);color:white}
 .orb{position:absolute;width:136%;max-width:none;top:42%;transform:rotate(24deg);filter:drop-shadow(0 -3px 14px #7faffe4d)}
 .astra-logo{position:absolute;top:15%;display:flex;align-items:center;justify-content:center;gap:.38em;font-size:7.8cqw;letter-spacing:-.06em;font-weight:530}
 .astra-logo img{width:1.23em}
-.flair{background:#ff9262}
-.flair img{width:89%;position:absolute;top:14%;left:10%;border-radius:2cqw;transform:rotate(-7deg);box-shadow:0 4cqw 6cqw #74210261}
-.meridian{background:#171817;color:#f7ecdb}
-.dial{width:64%;aspect-ratio:1;position:relative;display:grid;place-items:center}
-.rings{width:100%;height:100%;position:absolute;stroke:#c8bfb2;stroke-width:.7;overflow:visible}
-.dial time{font:300 13cqw/1 Cormorant,serif;letter-spacing:-.04em}
-.dial time span{color:#ff8045}
-.project :is(.dial,.orb,.flair img){transition:scale .45s cubic-bezier(.15,.64,.27,1)}
-.project:is(:hover,:focus-visible) :is(.dial,.orb,.flair img){scale:1.05}
+.project :is(.orb,.treize img){transition:scale .45s cubic-bezier(.15,.64,.27,1)}
+.project:is(:hover,:focus-visible) :is(.orb,.treize img){scale:1.05}
 .about{display:grid;align-items:center;grid-template-columns:.94fr 1.25fr;gap:8%;padding-block:clamp(70px,8vw,152px)}
 .illustration{width:93%;filter:brightness(0) saturate(100%) invert(25%) sepia(98%) saturate(5600%) hue-rotate(228deg) brightness(101%)}
 .dark .illustration{filter:brightness(0) saturate(100%) invert(70%) sepia(43%) saturate(2000%) hue-rotate(189deg) brightness(104%)}
@@ -174,7 +172,9 @@ dialog::backdrop{background:#09102388;backdrop-filter:blur(10px)}
 .shortcuts,.mail-app{position:absolute;top:6%;left:3%;display:grid;justify-items:center;gap:1.3rem}
 .shortcuts button,.mail-app{display:grid;justify-items:center;gap:.62rem;color:#fff;text-shadow:0 1px 3px #00113e,0 1px 6px #00113e80;font-size:.95rem;border-radius:12px;padding:.65rem;width:7.7rem}
 .shortcuts button:focus-visible,.mail-app:focus-visible{outline-color:white}
-.shortcuts button:hover,.mail-app:hover{background:#09217d3d}
+.shortcuts button:enabled:hover,.mail-app:hover{background:#09217d3d}
+.shortcuts button:disabled{cursor:default}
+.shortcuts button:disabled i{opacity:.5}
 .shortcuts i{display:block;width:4.7rem;aspect-ratio:1.55;position:relative;margin-top:.4rem;border-radius:6px;background:#1f94e4;box-shadow:0 5px 9px #0f1f832c,inset 0 1px #ffffff90}
 .shortcuts i::before{content:"";position:absolute;left:0;top:-.37rem;background:#3da3fc;width:43%;height:.65rem;border-radius:5px 7px 0 0;box-shadow:inset 0 1px #ffffff90}
 .shortcuts i::after{content:"";position:absolute;inset:12% -1px 0;border-radius:6px;background:linear-gradient(#a3e6ff,#54c1ff 85%);box-shadow:0 -3px #f4fdff,inset 0 -2px 2px #1080ea66;transform:perspective(65px) rotateX(-7deg);transform-origin:bottom}
@@ -183,32 +183,21 @@ dialog::backdrop{background:#09102388;backdrop-filter:blur(10px)}
 .app{background:var(--paper);display:grid;grid-template-columns:55% 45%;overflow:auto}
 .display{display:flex;align-items:stretch}
 .display .cover{border-radius:0;aspect-ratio:auto;min-height:100%;flex:1}
-.display .flair img{width:94%;left:3%;top:auto;transform:none;position:static}
 .display .astra .orb{top:39%;width:170%}
 .display .astra-logo{top:17%}
-.display .dial{width:78%}
 .file{align-self:safe center;padding:clamp(2rem,4vw,4.2rem)}
 .file h2{font-size:clamp(2.4rem,4vw,3.8rem);margin-bottom:1.6rem}
 .file p{font-size:clamp(1rem,1.3vw,1.22rem);letter-spacing:-.025em;line-height:1.55;font-weight:450;margin-top:1em}
 .file .button{margin-top:2rem;font-size:1rem}
 .file small{display:block;color:var(--secondary);margin-top:1rem;font-size:.82rem}
-.enlarged .app{grid-template-columns:1fr}
-.enlarged .file{display:none}
-.enlarged .display{cursor:zoom-out;outline-offset:-4px}
-.enlarged .dial{width:min(80%,55dvh)}
-.enlarged .dial time{font-size:min(14cqw,11dvh)}
 @media(max-width:840px){
   .desktop{height:min(88dvh,820px)}
   .bar{font-size:.875rem;gap:.7rem;min-height:48px;padding:3px 8px}
   .home{padding:.5rem;gap:.45rem}
   .app{display:block}
   .display{height:min(44vw,32dvh)}
-  .display .dial{width:min(39vw,28dvh)}
-  .display .dial time{font-size:min(7vw,5dvh)}
-  .display .flair img{width:auto;max-height:88%}
   .display .astra-logo{font-size:5.7cqw;top:10%}
   .display .astra .orb{top:43%;width:110%}
-  .enlarged .display{height:100%}
   .file{padding:1.9rem}
   .file h2{margin-bottom:1rem}.file .button{margin-top:1.4rem}
   .shortcuts,.mail-app{top:4%;gap:1rem}
@@ -233,10 +222,8 @@ dialog::backdrop{background:#09102388;backdrop-filter:blur(10px)}
   .mail-app svg{width:2.8rem;height:2.8rem}
   .emblem{max-height:25%;margin-top:95px}
   .app{display:block}
-  .app .display{height:53vh}.app .dial{width:42vh}.app .dial time{font-size:8vh}
-  .app .flair img{position:static;width:auto;max-height:85%;transform:none}
+  .app .display{height:53vh}
   .app .astra-logo{font-size:5.5vh;top:12%}
-  .enlarged .display{height:100%}
 }
 @media(prefers-reduced-motion:no-preference){
   dialog[open]{animation:boot .25s cubic-bezier(.15,.83,.3,1)}

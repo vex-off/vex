@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>vex · Développeur Linux et fondateur de VexLab</title>
-  <meta name="description" content="Le portfolio de vex. Astra OS, suite flair et Meridian, l’économiseur d’écran de Astra OS.">
+  <meta name="description" content="Le portfolio de vex. 13, un jeu 2D sur Unity, et Astra OS, un système Linux pour PC.">
   <meta name="theme-color" content="#12151c">
   <link rel="canonical" href="https://vexlab-off.github.io/vexdev/">
   <meta property="og:url" content="https://vexlab-off.github.io/vexdev/">
@@ -69,22 +69,20 @@
     <section class="work wrap" id="projets" aria-labelledby="work-title">
       <h2 id="work-title">Mes projets<span>.</span></h2>
       <div class="shelf">
+        <button class="project" data-app="treize" aria-haspopup="dialog">
+          <span class="cover treize"><img src="assets/13.svg" alt=""></span>
+          <span class="legend"><strong>13</strong><small>Jeu 2D · Unity</small></span><svg aria-hidden="true"><use href="#plus"/></svg>
+        </button>
+        <div class="project">
+          <span class="cover soon" aria-hidden="true"></span>
+          <span class="legend"><strong lang="en">Soon</strong></span>
+        </div>
         <button class="project" data-app="astra" aria-haspopup="dialog">
           <span class="cover astra">
             <img class="orb" src="assets/lune.webp" alt="">
             <span class="astra-logo"><img src="assets/astra-mark.png" alt="">Astra OS</span>
           </span>
           <span class="legend"><strong>Astra OS</strong><small>Système Linux · En conception</small></span><svg aria-hidden="true"><use href="#plus"/></svg>
-        </button>
-        <button class="project" data-app="flair" aria-haspopup="dialog">
-          <span class="cover flair"><img src="assets/flair.webp" alt="Interface du gestionnaire de fichiers flair"></span>
-          <span class="legend"><strong>Suite flair</strong><small>Applications · Arch Linux</small></span><svg aria-hidden="true"><use href="#plus"/></svg>
-        </button>
-        <button class="project" data-app="meridian" aria-haspopup="dialog">
-          <span class="cover meridian" aria-hidden="true">
-            <span class="dial"><svg viewBox="-145 -145 290 290" class="rings"></svg><time></time></span>
-          </span>
-          <span class="legend"><strong>Meridian</strong><small>Économiseur d’écran · Astra OS</small></span><svg aria-hidden="true"><use href="#plus"/></svg>
         </button>
       </div>
     </section>
@@ -123,30 +121,24 @@
       <div class="desktop-home">
         <svg class="emblem" aria-hidden="true"><use href="#face"/></svg>
         <div class="shortcuts">
+          <button data-app="treize"><i></i>13</button>
+          <button disabled lang="en"><i></i>Soon</button>
           <button data-app="astra"><i></i>Astra OS</button>
-          <button data-app="flair"><i></i>Suite flair</button>
-          <button data-app="meridian"><i></i>Meridian</button>
         </div>
         <a href="mailto:louka.vex@gmail.com" class="mail-app"><svg aria-hidden="true"><use href="#mail"/></svg>M’écrire</a>
       </div>
       <div class="app" hidden>
         <div class="display"></div>
         <div class="file">
+          <article id="treize" hidden>
+            <h2>13</h2><p>Jeu 2D · Unity</p>
+            <p>Texte à venir.</p>
+          </article>
           <article id="astra" hidden>
             <h2>Astra OS</h2><p>Un système Linux gratuit pour PC, imaginé par vex pour que chacun puisse se sentir chez soi dès l’installation.</p>
             <p>Astra OS est en phase de conception. Aucune version installable ni date de sortie n’a été annoncée.</p>
-            <a class="button primary" href="https://vexlab-off.github.io/astra-os-site/">Découvrir Astra OS</a>
+            <a class="button primary" href="https://vex-off.github.io/astra-os-site/">Découvrir Astra OS</a>
             <small>Texture lunaire · NASA / GSFC / ASU</small>
-          </article>
-          <article id="flair" hidden>
-            <h2>Suite flair</h2><p>Trois apps de bureau natives pour Arch Linux. Fichiers, code et web.</p>
-            <p>Elles partagent l’accent, les réglages et l’IA, locale ou en ligne.</p>
-            <a class="button primary" href="https://vexlab-off.github.io/suite-flair/">Voir la page de la suite</a>
-          </article>
-          <article id="meridian" hidden>
-            <h2>Meridian</h2><p>L’économiseur d’écran de Astra OS. L’heure sur trois anneaux, pour la journée, l’heure et la minute.</p>
-            <p>Il couvre tous les écrans et s’efface au premier geste.</p>
-            <button type="button" class="button primary" id="clock-view">Agrandir l’horloge</button>
           </article>
         </div>
       </div>

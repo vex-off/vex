@@ -3,16 +3,13 @@ const one = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 
 const desk = one('dialog');
-const desktop = one('.desktop');
 const home = one('.desktop-home');
 const openFolder = one('.app');
 const display = one('.display');
 const close = one('.exit');
 const stage = one('.stage');
-const clockView = one('#clock-view');
 
 function showDesktop() {
-  resetDisplay();
   openFolder.hidden = true;
   home.hidden = false;
   display.replaceChildren();
@@ -24,93 +21,41 @@ function showDesktop() {
 function showProject(name) {
   home.hidden = true;
   openFolder.hidden = false;
-  desktop.classList.remove('enlarged');
   const current = document.getElementById(name);
   for (const article of all('article')) article.hidden = article !== current;
   display.replaceChildren(one('.cover.' + name).cloneNode(true));
   one('#window-title').textContent = current.querySelector('h2').textContent;
-  clockView.textContent = 'Agrandir l’horloge';
   if (!desk.open) desk.showModal();
   openFolder.scrollTop = 0;
-  current.querySelector('.button').focus({preventScroll:true});
+  const action = current.querySelector('.button') || close;
+  action.focus({preventScroll:true});
   refreshClock();
 }
 for (const el of all('[data-app]')) el.onclick = () => showProject(el.dataset.app);
 for (const el of all('.power, .open-desk, .home')) el.onclick = showDesktop;
 close.onclick = () => desk.close();
 desk.onclick = e => { if (e.target === desk) desk.close(); };
-clockView.onclick = () => {
-  desktop.classList.add('enlarged');
-  display.tabIndex = 0;
-  display.setAttribute('role','button');
-  display.setAttribute('aria-label','Réduire l’horloge');
-  display.focus();
-};
-function resetDisplay() {
-  desktop.classList.remove('enlarged');
-  for (const attr of ['role','aria-label','tabindex']) display.removeAttribute(attr);
-}
-function reduceClock() {
-  if (!desktop.classList.contains('enlarged')) return;
-  resetDisplay();
-  clockView.focus({preventScroll:true});
-}
-display.onclick = reduceClock;
-display.onkeydown = e => {
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reduceClock(); }
-};
-desk.oncancel = e => {
-  if (desktop.classList.contains('enlarged')) { e.preventDefault(); reduceClock(); }
-};
 desk.onclose = () => {
-  resetDisplay();
+  if (desk.open) return;
   display.replaceChildren();
-  refreshClock();
+  clearTimeout(ticker);
 };
 
-// Les cadrans suivent l’heure locale, y compris au retour d’un onglet en veille.
-function drawDial() {
-  const svg = one('.rings');
-  const ring = (radius,count) => {
-    let ticks = '';
-    for (let i=0; i<count; i++) {
-      const major = i % (count === 24 ? 6 : 5) === 0;
-      ticks += '<path transform="rotate(' + i*360/count + ')" opacity="' + (major ? '.96' : '.49') + '" d="M0 -' + radius + 'v' + (major ? 7 : 3) + '"/>';
-    }
-    return '<circle r="' + radius + '" opacity=".34"/>' + ticks +
-      '<g class="indicator"><circle cx="0" cy="-' + radius + '" r="3.5" stroke="none" fill="#ff8956"/></g>';
-  };
-  svg.innerHTML = ring(132,24) + ring(111,60) + ring(90,60);
-}
-drawDial();
+// L’heure locale du bureau ne change qu’une fois par minute.
 const two = n => String(n).padStart(2,'0');
 let ticker;
-let clockVisible = true;
 function refreshClock() {
   clearTimeout(ticker);
-  if (document.hidden || (!desk.open && !clockVisible)) return;
+  if (document.hidden || !desk.open) return;
   const now = new Date();
-  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
-  const stamp = two(h) + ':' + two(m);
-  one('.bar time').textContent = stamp;
-  const angles = [(h+m/60)*15,(m+s/60)*6,s*6];
-  for (const dial of all('.dial')) {
-    if (dial.querySelector('time').textContent !== stamp)
-      dial.querySelector('time').innerHTML = two(h) + '<span>:</span>' + two(m);
-    dial.querySelectorAll('.indicator').forEach((el,i) => el.setAttribute('transform','rotate(' + angles[i] + ')'));
-  }
-  ticker = setTimeout(refreshClock, 1010 - now.getMilliseconds());
+  one('.bar time').textContent = two(now.getHours()) + ':' + two(now.getMinutes());
+  ticker = setTimeout(refreshClock, 60000 - now.getTime() % 60000);
 }
-refreshClock();
 document.addEventListener('visibilitychange', refreshClock);
-const visible = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.target === stage) stage.classList.toggle('in-view', entry.isIntersecting);
-    else { clockVisible = entry.isIntersecting; refreshClock(); }
-  }
+const visible = new IntersectionObserver(([entry]) => {
+  stage.classList.toggle('in-view', entry.isIntersecting);
 });
 visible.observe(stage);
-visible.observe(one('.dial'));
 
 let copied;
 one('.copy').onclick = async () => {

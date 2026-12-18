@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210">
+  <defs>
+    <path id="digits" d="M22 0h22v77h16v22H0V77h16V33H0V17h11v-6h11z
+      M72 0h66v11h11v33h-11v11h11v33h-11v11H72V77h50V60H88V39h34V22H72z"/>
+    <path id="star" d="M-2-10h4v6h2v2h6v4H4v2H2v6h-4V4h-2V2h-6v-4h6v-2h2z"/>
+  </defs>
+  <g fill="#86bcff">
+    <use href="#star" x="48" y="75"/>
+    <use href="#star" x="270" y="134"/>
+    <path d="M65 157h5v5h-5zM30 121h3v3h-3zM124 23h3v3h-3zM256 49h5v5h-5zM282 85h3v3h-3zM193 184h3v3h-3z"/>
+  </g>
+  <g transform="translate(85 49)">
+    <use href="#digits" y="16" fill="#060e41"/>
+    <use href="#digits" y="11" fill="#2860ff"/>
+    <use href="#digits" y="5" fill="#94c6ff"/>
+    <use href="#digits" fill="#f7fbff"/>
+  </g>
+</svg>
