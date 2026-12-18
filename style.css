@@ -80,8 +80,8 @@ h2{font-size:clamp(2.65rem,4.2vw,4.5rem);letter-spacing:-.048em}
 .project>svg{transition:transform .25s;margin-right:2px}
 .project:hover>svg{transform:rotate(90deg)}
 button.project:hover strong{color:var(--blue)}
-.ascension{position:absolute;height:100%;object-fit:cover;object-position:77% center}
-.treize-logo{position:absolute;top:10%;left:5%;width:43%}
+.ascension{position:absolute;inset:0;height:100%;object-fit:cover;object-position:72% center}
+.treize-logo{position:absolute;top:6%;left:5%;width:34%;max-height:34%;object-fit:contain;object-position:top left}
 .soon{background:radial-gradient(var(--line) 1px,transparent 1.3px) center/16px 16px #191d26}
 .soon::before{content:"";width:3cqw;aspect-ratio:1;border-radius:50%;background:var(--secondary);box-shadow:-6cqw 0 var(--secondary),6cqw 0 var(--secondary)}
 .soon + .legend{color:var(--secondary)}
